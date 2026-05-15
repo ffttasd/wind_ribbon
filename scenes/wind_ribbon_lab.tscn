@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/wind_ribbon_effect.tscn" id="1_effect"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_backdrop"]
+shading_mode = 0
+albedo_color = Color(0.02745098, 0.043137256, 0.09411765, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_backdrop"]
+material = SubResource("StandardMaterial3D_backdrop")
+size = Vector2(10, 6)
+
+[sub_resource type="Environment" id="Environment_ta1q6"]
+background_energy_multiplier = 0.0
+
+[node name="WindRibbonLab" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 6.5)
+current = true
+fov = 55.0
+
+[node name="Backdrop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.45, -4.5)
+cast_shadow = 0
+mesh = SubResource("QuadMesh_backdrop")
+
+[node name="WindRibbonEffect" parent="." instance=ExtResource("1_effect")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.35, 0)
+wind_direction = Vector3(-1, 0, 0)
+spawn_extents = Vector3(5.375, 1.25, 1)
+spread = 9.0
+lift = 0.0
+turbulence = 0.18
+world_space_wind = false
+show_spawn_preview = false
+mid_fade_center = 0.24
+mid_fade_width = 0.08
+mid_fade_strength = 0.55
+return_opacity_ratio = 0.0
+strand_amount = 8
+strand_lifetime = 3.9
+strand_trail_lifetime = 0.78
+strand_width = 0.018000000000000002
+strand_speed_min = 6.4
+strand_speed_max = 9.2
+veil_amount = 24
+veil_lifetime = 2.2
+veil_trail_lifetime = 1.08
+veil_width = 0.05
+veil_speed_min = 3.2
+veil_speed_max = 5.6
+veil_opacity = 0.18
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ta1q6")

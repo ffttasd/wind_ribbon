@@ -1,0 +1,34 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/wind_ribbon_effect.gd" id="1_wind"]
+
+[node name="WindRibbonEffect" type="Node3D"]
+script = ExtResource("1_wind")
+
+[node name="StrandParticles" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 72
+lifetime = 1.85
+preprocess = 1.85
+randomness = 0.35
+fixed_fps = 60
+draw_passes = 1
+trail_enabled = true
+trail_lifetime = 0.78
+emitting = true
+
+[node name="VeilParticles" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 30
+lifetime = 2.2
+preprocess = 2.2
+randomness = 0.35
+fixed_fps = 60
+draw_passes = 1
+trail_enabled = true
+trail_lifetime = 1.08
+emitting = true
+
+[node name="SpawnPreview" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+visible = false
